@@ -1,0 +1,65 @@
+<!-- Dictionary root -->
+<!ELEMENT r (lics, e+)>
+<!ATTLIST r
+    xmlns:xsi CDATA #REQUIRED
+    xmlns:xs CDATA #REQUIRED
+    xmlns:hfp CDATA #REQUIRED
+    xmlns:fn CDATA #REQUIRED
+    xsi:noNamespaceSchemaLocation CDATA #REQUIRED
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Header with license, references, and source notes -->
+<!ELEMENT lics (lic, ref, sourcenote)>
+<!ATTLIST lics
+    xml:space (default | preserve) #REQUIRED
+>
+
+<!-- License text -->
+<!ELEMENT lic (#PCDATA | a)*>
+<!ATTLIST lic
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Link text -->
+<!ELEMENT a (#PCDATA)>
+
+<!-- Reference -->
+<!ELEMENT ref (#PCDATA | a)*>
+
+<!-- Note about a dictionary source -->
+<!ELEMENT sourcenote (#PCDATA | a)*>
+
+<!-- Dictionary entry -->
+<!ELEMENT e (lg, mg)>
+
+<!-- Lemma group -->
+<!ELEMENT lg (l)>
+
+<!-- Lemma -->
+<!ELEMENT l (#PCDATA)>
+<!ATTLIST l
+    pos CDATA #REQUIRED
+>
+
+<!-- Meaning group -->
+<!ELEMENT mg (tg)>
+
+<!-- Translation group -->
+<!ELEMENT tg (t*, tCtn?)>
+<!ATTLIST tg
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Translation -->
+<!ELEMENT t (#PCDATA)>
+<!ATTLIST t
+    Contlex CDATA #REQUIRED
+    pos CDATA #REQUIRED
+>
+
+<!-- T Ctn -->
+<!ELEMENT tCtn (t, re)>
+
+<!-- Domain or usage restriction -->
+<!ELEMENT re (#PCDATA)>
